@@ -66,7 +66,7 @@
 <main id="game">
   <div id="stage">
     <canvas id="cv" width="656" height="492"></canvas>
-    <div id="banner">Your body hides behind the pillar. Your <b>second face</b> stands in Livia's gate pane — pay, frost, or polish, or she reads it.</div>
+    <div id="banner"><b>NEAR MISS</b> — the pillar hid your body, the pane kept your face. Livia is <b>WARY at 61%</b>: frost 10s blind, tilt under her 72% line, or polish and brighten every pane after.</div>
   </div>
   <aside>
     <h2>PRICED DECISION — PRESS 1 · 2 · 3 · E</h2>
@@ -133,7 +133,7 @@
   </div>
 </section>
 
-<footer id="foot"><b>26 galleries · 193 wardens · 7 kinds · 6 priced tools · 84 live panes · $22,560 mirror-silver</b>
+<footer id="foot"><b>26 galleries × 4 chime states = 104 crossings · 193 wardens · 7 kinds · 84 live panes · $22,560 mirror-silver</b>
   — WASD move · 1 frost $95 · 2 tilter $50 · 3 polish +$65 · 4 coin $25 · 5 chime · 6 veil $110 · E run gate · R restart</footer>
 
 <script>
@@ -153,9 +153,9 @@ const panes = [ // x,y,w,h,label,gate?
   [40,26,150,44,'PANE'],[250,26,150,44,'PANE'],[460,26,160,44,'GATE PANE',1],
   [596,150,44,150,'PANE'],[16,180,44,150,'PANE']];
 const wardens = [
-  {x:540,y:120,a:2.6,k:'LIVIA CORVANE',boss:1},{x:180,y:200,a:0.4,k:'Pane-Watcher'},
-  {x:420,y:210,a:3.4,k:'Face-Reader'},{x:90,y:400,a:-0.6,k:'Glazier'},
-  {x:560,y:420,a:3.0,k:'Veil-Checker'},{x:330,y:430,a:-1.4,k:'Tilt-Keeper'}];
+  {x:505,y:135,a:2.6,k:'LIVIA · reads 2.0s',boss:1},{x:180,y:200,a:0.4,k:'Pane-Watcher · turns 1.0s'},
+  {x:420,y:210,a:3.4,k:'Face-Reader · matching 15%'},{x:90,y:400,a:-0.6,k:'Glazier · re-polish 6s'},
+  {x:560,y:420,a:3.0,k:'Veil-Checker · at gate'},{x:330,y:430,a:-1.4,k:'Tilt-Keeper · chime resets'}];
 function reflect(px,py,p){ // mirror across pane centre line (vertical for side, horizontal for top)
   if (p[2] > p[3]) return [px, 2*(p[1]+p[3]/2)-py];
   return [2*(p[0]+p[2]/2)-px, py];

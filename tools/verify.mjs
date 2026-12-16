@@ -2,7 +2,7 @@
 // title claim, from game/campaign.js — the same data the game loads — and
 // checks the gate-decision arithmetic. Run: node tools/verify.mjs
 import { GALLERIES, WARDEN_KINDS, TOOLS, BOSS, DEED_VALUE, START_PURSE,
-  COVER_GALLERY, COVER_SUSPICION, GATE_LINE, gateOptions }
+  COVER_GALLERY, COVER_SUSPICION, GATE_LINE, CHIME_STATES, CROSSINGS, gateOptions }
   from "../game/campaign.js";
 
 let n = 0;
@@ -44,4 +44,5 @@ ok(by.run.price === 0 && by.run.caught === true, "run now = caught, drop $680: b
 for (const o of opts) ok(o.affordable, `${o.id} affordable at cover purse`);
 ok(gateOptions(40).find((o) => o.id === "frost").affordable === false, "purse cannot overspend");
 ok(wardens > 126, "scale above VATBOUND 126 wardens");
+ok(CHIME_STATES === 4 && CROSSINGS === GALLERIES.length * CHIME_STATES, "26 x 4 chime states = 104 crossings");
 console.log(`verify OK — ${n} asserts, boss ${BOSS.name}, deed $${DEED_VALUE}, purse $${START_PURSE}, suspicion ${COVER_SUSPICION}%/${GATE_LINE}%`);

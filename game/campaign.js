@@ -11,6 +11,10 @@ export const START_PURSE = 438; // dollars at gallery 13, the cover state
 export const COVER_GALLERY = 13; // of 26: exactly half the crossing
 export const COVER_SUSPICION = 61; // percent, Livia Corvane already sure-ish
 export const GATE_LINE = 72; // suspicion at/above this at her gate = caught
+export const CHIME_STATES = 4; // pane live / tilts reset / crowd surge / glaziers
+// Every gallery is crossed under each chime state, and the panes sit
+// differently in each: 26 galleries x 4 chime states = 104 crossings.
+export const CROSSINGS = 104;
 
 // Seven warden kinds. Each breaks a different part of the reflection plan:
 // pane-watchers stare into mirrors, glaziers re-polish frosted panes,
