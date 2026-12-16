@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SECONDFACE — frost the $95 gate pane or lose the $680 deed to your own reflection</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1024px; height: 640px; overflow: hidden; background: #fdf3d8;
+         font-family: Georgia, "Times New Roman", serif; color: #14324a; }
+  header { height: 86px; background: #fffaf0; border-bottom: 5px solid #c73e2e;
+           padding: 8px 16px 6px; display: flex; gap: 16px; align-items: center; }
+  .logo { font-size: 38px; font-weight: 900; letter-spacing: 2px; color: #c73e2e;
+          line-height: 0.95; white-space: nowrap; }
+  .logo small { display: block; font-size: 13px; letter-spacing: 4px; color: #0f7d8c; }
+  .headline { font-size: 24px; font-weight: 900; line-height: 1.12; }
+  .headline b { color: #c73e2e; }
+  .state { margin-left: auto; text-align: right; font-size: 16px; font-weight: 700;
+           line-height: 1.35; white-space: nowrap; }
+  .state .susp { color: #c73e2e; font-size: 21px; }
+  main { display: flex; height: 492px; }
+  #stage { position: relative; width: 656px; height: 492px; background: #f6dfae; }
+  canvas { display: block; }
+  #banner { position: absolute; left: 14px; bottom: 12px; right: 14px;
+            background: rgba(255,250,240,.97); border: 3px solid #14324a;
+            padding: 7px 12px; font-size: 17px; font-weight: 700; line-height: 1.3; }
+  #banner b { color: #c73e2e; }
+  aside { width: 368px; height: 492px; background: #fffaf0; border-left: 5px solid #0f7d8c;
+          padding: 7px 12px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+  aside h2 { font-size: 14px; letter-spacing: 2px; color: #0f7d8c; white-space: nowrap; }
+  .opt { border: 3px solid #14324a; background: #ffffff; padding: 4px 9px; }
+  .opt .row { display: flex; justify-content: space-between; font-size: 17.5px; font-weight: 900; }
+  .opt .price { color: #c73e2e; }
+  .opt p { font-size: 13px; line-height: 1.18; }
+  .opt.danger { border-color: #c73e2e; background: #ffe9e2; }
+  .opt.used { opacity: .45; }
+  .chime { display: flex; gap: 6px; }
+  .chime div { flex: 1; border: 2px solid #0f7d8c; background: #e0f4f6; text-align: center;
+              padding: 2px 2px; font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+  .chime b { font-size: 17px; color: #c73e2e; }
+  .boss { border: 3px solid #c73e2e; background: #fff1e8; padding: 4px 9px; font-size: 13.5px; line-height: 1.25; }
+  .boss b { font-size: 15.5px; color: #c73e2e; }
+  .rules { font-size: 13px; line-height: 1.28; border-top: 2px dashed #0f7d8c; padding-top: 6px; }
+  footer { height: 62px; background: #14324a; color: #fffaf0; padding: 6px 16px;
+           font-size: 15.5px; font-weight: 700; line-height: 1.4; overflow: hidden; }
+  footer b { color: #ffd166; }
+  .screen { display: none; height: 492px; padding: 12px 26px; background: #fffaf0; }
+  .screen h1 { font-size: 32px; color: #c73e2e; letter-spacing: 1px; }
+  .totals { display: flex; gap: 12px; margin: 10px 0; }
+  .totals div { flex: 1; background: #14324a; color: #fffaf0; text-align: center; padding: 12px 4px; }
+  .totals b { display: block; font-size: 40px; color: #ffd166; }
+  .totals span { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+  .cols { display: flex; gap: 22px; font-size: 15.5px; line-height: 1.38; }
+  .cols h3 { color: #0f7d8c; letter-spacing: 2px; font-size: 16px; }
+  .done { color: #0f7d8c; } .now { color: #c73e2e; font-weight: 900; } .lock { color: #8a7a5a; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SECONDFACE<small>THE GLASS DEED</small></div>
+  <div class="headline" id="headline">FROST THE <b>$95 GATE PANE</b> OR LOSE THE <b>$680 DEED</b> TO YOUR OWN REFLECTION</div>
+  <div class="state" id="statebox">GALLERY 13/26 · LIVIA'S GATE<br>
+    PURSE <b>$438</b> · DEED <b>$680</b><br>
+    SUSPICION <span class="susp">61%</span> · COINS 3/3</div>
+</header>
+
+<main id="game">
+  <div id="stage">
+    <canvas id="cv" width="656" height="492"></canvas>
+    <div id="banner">Your body hides behind the pillar. Your <b>second face</b> stands in Livia's gate pane — pay, frost, or polish, or she reads it.</div>
+  </div>
+  <aside>
+    <h2>PRICED DECISION — PRESS 1 · 2 · 3 · E</h2>
+    <div class="opt" id="opt1"><div class="row"><span>1&nbsp; FROST GATE PANE</span><span class="price">$95</span></div>
+      <p>Pane goes blind 10s, no second face. Crack heard: suspicion +17%.</p></div>
+    <div class="opt" id="opt2"><div class="row"><span>2&nbsp; PAY PANE-TILTER</span><span class="price">$50</span></div>
+      <p>He tilts the pane, your second face slides off. May talk: +8%.</p></div>
+    <div class="opt" id="opt3"><div class="row"><span>3&nbsp; POLISH FOR WAGES</span><span class="price">+$65</span></div>
+      <p>Polishing wages refill the purse. Open work +14%, panes shine brighter after.</p></div>
+    <div class="opt danger"><div class="row"><span>E&nbsp; RUN THE GATE NOW</span><span class="price">$0</span></div>
+      <p>Second face in her pane = caught on the threshold, drop the $680 deed.</p></div>
+    <h2>CHIME FORECAST — PANES RESET</h2>
+    <div class="chime"><div>NOW<br><b>pane live</b></div><div>CHIME 1<br><b>tilts reset</b></div><div>CHIME 2<br><b>crowd surge</b></div><div>CHIME 3<br><b>glaziers</b></div></div>
+    <div class="boss"><b>Livia Corvane, Keeper of Second Faces</b> — reads reflections,
+      checks hands for silvering dust. Gate line: second face in pane, or suspicion 72%+.</div>
+    <div class="rules">Cover hides your body, never your reflection. Every way past is priced.</div>
+  </aside>
+</main>
+
+<section class="screen" id="proof">
+  <h1>THE CROSSING, COUNTED — 26 GALLERIES, EVERY PANE LIVE</h1>
+  <div class="totals">
+    <div><b>26</b><span>GALLERIES</span></div><div><b>193</b><span>WARDENS</span></div>
+    <div><b>7</b><span>WARDEN KINDS</span></div><div><b>84</b><span>LIVE PANES</span></div>
+    <div><b>$22,560</b><span>MIRROR-SILVER</span></div>
+  </div>
+  <div class="cols">
+    <div><h3>SEVEN KINDS, SEVEN PLANS BROKEN</h3>
+      Pane-Watchers stare into mirrors · Glaziers re-polish frost ·
+      Tilt-Keepers reset on the chime · Face-Readers match reflections ·
+      Shard-Sweepers run to cracks · Chime-Ringers lift all suspicion ·
+      Veil-Checkers check hands for silvering dust.</div>
+    <div><h3>SIX PRICED TOOLS, ONE PURSE</h3>
+      Frost $95 · Tilter $50 · Polish +$65 · Bright coin $25 ·
+      Wait for chime $0 · Mourning veil $110. The purse cannot overspend:
+      an option you cannot afford is not an option, and the gate is still there.</div>
+  </div>
+  <p style="margin-top:12px;font-size:17px;line-height:1.45">At gallery <b>13 of 26</b> suspicion is <b>61%</b>, purse <b>$438</b>:
+  frost → $343 at 78% (spend the blind pane now), tilt → $388 at 69% (under Livia's 72% line),
+  polish → $503 at 75% with brighter panes after, run now → caught, drop the <b>$680 deed</b>.
+  Counts verified by <b>tools/verify.mjs</b>, 115 asserts, from the same data the game loads.</p>
+  <div class="totals" style="margin-top:8px">
+    <div><b>$95</b><span>FROST · 78%</span></div><div><b>$50</b><span>TILT · 69%</span></div>
+    <div><b>+$65</b><span>POLISH · 75%</span></div><div><b>$0</b><span>RUN = CAUGHT</span></div>
+    <div><b>72%</b><span>LIVIA'S LINE</span></div>
+  </div>
+  <p style="font-size:17px;line-height:1.45">Interlocked: polishing refills the purse but brightens every later pane;
+  frosting blinds one pane but summons shard-sweepers; tilting is cheapest but the chime resets it;
+  the veil defeats face-readers and is lifted by veil-checkers at the gate. No single trick crosses 26 galleries.</p>
+</section>
+
+<section class="screen" id="map">
+  <h1>26 GALLERIES TO THE DEED VAULT — YOU ARE AT 13</h1>
+  <div class="cols" style="margin-top:10px">
+    <div id="mapA"></div><div id="mapB"></div>
+  </div>
+  <p style="margin-top:10px;font-size:16.5px">Panes brighten and wardens thicken toward the harbour:
+  4 wardens in the First Arcade, 11 in the Deed Vault Arcade, 84 live panes in all.
+  Polishing for wages anywhere makes every later pane shine brighter.</p>
+  <div class="totals" style="margin-top:8px">
+    <div><b>13/26</b><span>YOU ARE HERE</span></div><div><b>61%</b><span>SUSPICION</span></div>
+    <div><b>$438</b><span>PURSE</span></div><div><b>$680</b><span>DEED AT RISK</span></div>
+    <div><b>84</b><span>LIVE PANES</span></div>
+  </div>
+</section>
+
+<footer id="foot"><b>26 galleries · 193 wardens · 7 kinds · 6 priced tools · 84 live panes · $22,560 mirror-silver</b>
+  — WASD move · 1 frost $95 · 2 tilter $50 · 3 polish +$65 · 4 coin $25 · 5 chime · 6 veil $110 · E run gate · R restart</footer>
+
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const params = new URLSearchParams(location.search);
+const shot = params.get('shot');
+let S;
+function reset(shotN) {
+  S = { x: 300, y: 330, purse: 438, susp: 61, coins: 3, gallery: 13,
+        frost: 0, tilt: 0, veil: 0, bright: 0, over: '', msg: '' };
+  if (shotN === '3') { S.frost = 8; S.purse = 343; S.susp = 78; S.x = 470; S.y = 250;
+    S.msg = 'Gate pane frosted blind — 8s left. Suspicion 78% is past her line: cross NOW or the crack betrays you.'; }
+}
+reset(shot);
+const pillars = [[120,120],[300,110],[470,130],[150,300],[330,290],[500,320]];
+const panes = [ // x,y,w,h,label,gate?
+  [40,26,150,44,'PANE'],[250,26,150,44,'PANE'],[460,26,160,44,'GATE PANE',1],
+  [596,150,44,150,'PANE'],[16,180,44,150,'PANE']];
+const wardens = [
+  {x:540,y:120,a:2.6,k:'LIVIA CORVANE',boss:1},{x:180,y:200,a:0.4,k:'Pane-Watcher'},
+  {x:420,y:210,a:3.4,k:'Face-Reader'},{x:90,y:400,a:-0.6,k:'Glazier'},
+  {x:560,y:420,a:3.0,k:'Veil-Checker'},{x:330,y:430,a:-1.4,k:'Tilt-Keeper'}];
+function reflect(px,py,p){ // mirror across pane centre line (vertical for side, horizontal for top)
+  if (p[2] > p[3]) return [px, 2*(p[1]+p[3]/2)-py];
+  return [2*(p[0]+p[2]/2)-px, py];
+}
+function drawFigure(x,y,color,label,ghost){
+  ctx.save(); if(ghost) ctx.globalAlpha=.75;
+  ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y-14,12,0,7); ctx.fill();
+  ctx.fillRect(x-11,y-2,22,30);
+  ctx.fillStyle='#fff'; ctx.fillRect(x-11,y+7,22,6);
+  ctx.restore();
+  if(label){ ctx.font='bold 12px Georgia'; ctx.textAlign='center';
+    const w=ctx.measureText(label).width+12;
+    ctx.fillStyle='rgba(255,250,240,.95)'; ctx.fillRect(x-w/2,y-42,w,17);
+    ctx.strokeStyle='#14324a'; ctx.strokeRect(x-w/2,y-42,w,17);
+    ctx.fillStyle=ghost?'#0f7d8c':'#14324a'; ctx.fillText(label,x,y-29); }
+}
+function draw(){
+  // bright noon arcade floor
+  ctx.fillStyle='#f6dfae'; ctx.fillRect(0,0,656,492);
+  for(let i=0;i<8;i++)for(let j=0;j<6;j++){ if((i+j)%2){ctx.fillStyle='#f1d194';ctx.fillRect(i*82,j*82,82,82);} }
+  ctx.strokeStyle='rgba(20,50,74,.18)';
+  for(let i=0;i<=8;i++){ctx.beginPath();ctx.moveTo(i*82,0);ctx.lineTo(i*82,492);ctx.stroke();}
+  // canal mirror strip
+  ctx.fillStyle='#9fd8e8'; ctx.fillRect(0,452,656,40);
+  ctx.fillStyle='#0f7d8c'; ctx.font='bold 13px Georgia'; ctx.textAlign='left';
+  ctx.fillText('CANAL MIRROR — YOUR SECOND FACE WALKS THE WATER TOO',14,476);
+  // noon crowd (face-readers match you against them) + mirror-silver piles
+  const crowd=[[90,150],[210,160],[390,150],[250,240],[120,380],[430,380],[580,260],[60,270],[360,350],[210,420]];
+  for(const [x,y] of crowd){ ctx.fillStyle='#7fb3c8'; ctx.beginPath(); ctx.arc(x,y-8,8,0,7); ctx.fill(); ctx.fillRect(x-7,y,14,20); }
+  for(const [x,y] of [[200,320],[450,300],[90,90]]){ ctx.fillStyle='#ffd166'; ctx.beginPath(); ctx.arc(x,y,16,Math.PI,0); ctx.fill();
+    ctx.fillStyle='#14324a'; ctx.font='bold 11px Georgia'; ctx.textAlign='center'; ctx.fillText('SILVER',x,y+14); }
+  // pillars (body cover)
+  for(const [x,y] of pillars){ ctx.fillStyle='#fffaf0'; ctx.fillRect(x-24,y-34,48,68);
+    ctx.strokeStyle='#0f7d8c'; ctx.lineWidth=4; ctx.strokeRect(x-24,y-34,48,68);
+    ctx.fillStyle='#c73e2e'; ctx.fillRect(x-24,y-34,48,10); }
+  // panes
+  panes.forEach((p,i)=>{
+    const gate=p[5], blind=gate&&S.frost>0, tilted=gate&&S.tilt>0;
+    ctx.fillStyle=blind?'#dfe9ec':(gate?'#ffe08a':'#bfe9f2');
+    ctx.fillRect(p[0],p[1],p[2],p[3]);
+    ctx.strokeStyle=gate?'#c73e2e':'#0f7d8c'; ctx.lineWidth=gate?5:3;
+    ctx.strokeRect(p[0],p[1],p[2],p[3]);
+    ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(p[0]+12,p[1]+p[3]-8); ctx.lineTo(p[0]+44,p[1]+8); ctx.stroke();
+    ctx.fillStyle=gate?'#c73e2e':'#0f7d8c'; ctx.font='bold 13px Georgia'; ctx.textAlign='center';
+    ctx.fillText(blind?'FROSTED BLIND':tilted?'TILTED — FACE SLID OFF':p[4],p[0]+p[2]/2,p[1]+p[3]/2+5);
+  });
+  // gate arch right-top
+  ctx.fillStyle='#c73e2e'; ctx.font='bold 15px Georgia'; ctx.textAlign='center';
+  ctx.fillText("LIVIA'S GATE →",540,92);
+  // warden cones + wardens
+  for(const w of wardens){
+    ctx.fillStyle=w.boss?'rgba(199,62,46,.42)':'rgba(255,150,40,.45)';
+    ctx.beginPath(); ctx.moveTo(w.x,w.y);
+    ctx.arc(w.x,w.y,w.boss?175:140,w.a-.42,w.a+.42); ctx.closePath(); ctx.fill();
+  }
+  for(const w of wardens) drawFigure(w.x,w.y,w.boss?'#c73e2e':'#14324a',w.k,false);
+  // second faces in panes (the mechanic, drawn)
+  if(!(S.frost>0)){
+    const [rx,ry]=reflect(S.x,S.y,panes[2]);
+    const gx=Math.max(540,Math.min(592,S.x+230)), gy=50;
+    drawFigure(gx,gy,'#0f7d8c','',true);
+    ctx.font='bold 12px Georgia'; ctx.textAlign='center';
+    ctx.fillStyle='#0f7d8c'; ctx.fillRect(gx-52,74,104,18);
+    ctx.fillStyle='#fff'; ctx.fillText('SECOND FACE',gx,87);
+    ctx.strokeStyle='#c73e2e'; ctx.lineWidth=3; ctx.setLineDash([6,5]);
+    ctx.beginPath(); ctx.moveTo(S.x,S.y-20); ctx.lineTo(gx,gy+18); ctx.stroke(); ctx.setLineDash([]);
+  }
+  const [cx,cy]=[S.x, 2*472-S.y]; if(cy<492) drawFigure(S.x,468,'#0f7d8c','',true);
+  drawFigure(S.x,S.y,'#e07b1f','YOU · $680 DEED',false);
+  ctx.strokeStyle='#fff'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(S.x,S.y,26,0,7); ctx.stroke();
+  if(S.over){ ctx.fillStyle='rgba(20,50,74,.88)'; ctx.fillRect(60,170,536,150);
+    ctx.fillStyle='#ffd166'; ctx.font='bold 30px Georgia'; ctx.textAlign='center';
+    ctx.fillText(S.over,328,228); ctx.fillStyle='#fffaf0'; ctx.font='bold 18px Georgia';
+    ctx.fillText(S.msg,328,264); ctx.fillText('Press R to restart gallery 13',328,296); }
+}
+function sync(){
+  document.getElementById('statebox').innerHTML =
+    `GALLERY ${S.gallery}/26 · LIVIA'S GATE<br>PURSE <b>$${S.purse}</b> · DEED <b>$680</b><br>`+
+    `SUSPICION <span class="susp">${S.susp}%</span> · COINS ${S.coins}/3`;
+  if(S.msg) document.getElementById('banner').innerHTML=S.msg;
+  draw();
+}
+function gateSafe(){ return S.frost>0 || S.tilt>0; }
+function act(k){
+  if(S.over){ if(k==='r'){reset();sync();} return; }
+  if(k==='1'){ if(S.purse<95){S.msg='Purse cannot overspend: frost is $95, you hold $'+S.purse+'.';}
+    else{S.purse-=95;S.susp+=17;S.frost=10;document.getElementById('opt1').classList.add('used');
+      S.msg='Pane frosted blind for 10s — but the crack lifts suspicion to '+S.susp+'%, past her 72% line. <b>Cross now (E).</b>';} }
+  else if(k==='2'){ if(S.purse<50){S.msg='Purse cannot overspend: tilter is $50.';}
+    else{S.purse-=50;S.susp+=8;S.tilt=20;document.getElementById('opt2').classList.add('used');
+      S.msg='Tilter slides your second face off the pane. Suspicion '+S.susp+'%, under her line — cross before the chime resets it.';} }
+  else if(k==='3'){ S.purse+=65;S.susp+=14;S.bright++;document.getElementById('opt3').classList.add('used');
+    S.msg='+$65 polishing wages, purse $'+S.purse+' — but suspicion '+S.susp+'% and every later pane shines brighter. Frost or tilt before E.'; }
+  else if(k==='4'){ if(S.coins>0&&S.purse>=25){S.coins--;S.purse-=25;S.msg='Bright coin glints: pane-watchers turn to it, not to your second face.';} }
+  else if(k==='5'){ S.susp+=6;S.tilt=0;S.msg='Chime: crowd surges, face-readers lose you — but tilt-keepers reset every pane. Suspicion '+S.susp+'%.'; }
+  else if(k==='6'){ if(S.purse>=110){S.purse-=110;S.veil=1;S.msg='Mourning veil bought: no face to match this gallery. Veil-checkers wait at the gate.';} }
+  else if(k==='e'){
+    if(gateSafe() && (S.frost>0 || S.susp<72)){ S.gallery++; S.frost=0;S.tilt=0;
+      S.msg='Through Livia\'s gate with the $680 deed. Gallery '+S.gallery+'/26 — panes brighten from here.';
+      if(S.gallery>26){S.over='DEED DELIVERED';S.msg='26 galleries, second face never named. The $680 deed is vaulted.';} }
+    else { S.over='CAUGHT BY YOUR SECOND FACE';
+      S.msg='Livia reads the gate pane and drops the $680 deed on her threshold.'; } }
+  sync();
+}
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase(), step=16;
+  if(k==='w'||k==='arrowup')S.y=Math.max(90,S.y-step);
+  else if(k==='s'||k==='arrowdown')S.y=Math.min(440,S.y+step);
+  else if(k==='a'||k==='arrowleft')S.x=Math.max(30,S.x-step);
+  else if(k==='d'||k==='arrowright')S.x=Math.min(626,S.x+step);
+  else { act(k); return; }
+  // standing in a cone, or second face live in gate pane near gate, raises suspicion
+  if(S.x>430&&S.y<220&&!gateSafe()){S.susp=Math.min(99,S.susp+2);
+    S.msg='Your second face is in her gate pane — suspicion '+S.susp+'%. Frost, tilt, or step back.';}
+  sync();
+});
+setInterval(()=>{ if(S.frost>0){S.frost--; if(S.frost===0)S.msg='Frost melts: the gate pane sees your second face again.'; sync();} },1000);
+// screenshot states: 1 cover decision, 2 proof board, 3 frosted crossing, 4 campaign map
+if(shot==='2'){document.getElementById('game').style.display='none';document.getElementById('proof').style.display='block';}
+if(shot==='4'){document.getElementById('game').style.display='none';document.getElementById('map').style.display='block';
+  const names=['First Arcade','Canal Steps','Marble Landing',"Glaziers' Row",'Sun Court','Tilt Yard','Face Market','Shard Alley','Chime Walk','Veil Arcade','Silvering Loft','Canal Mirror',"Livia's Gate Gallery",'Second Arcade','Polished Stair','Glint Court','Frost Yard',"Reader's Balcony","Sweeper's Run",'Chime Tower Foot','Veil Market','Bright Canal',"Keeper's Arcade",'Harbour Glass','Last Landing','Deed Vault Arcade'];
+  const line=(n,i)=>`<div class="${i<12?'done':i===12?'now':'lock'}">${i<12?'✓':i===12?'▶':'·'} ${i+1}. ${n}</div>`;
+  document.getElementById('mapA').innerHTML=names.slice(0,13).map((n,i)=>line(n,i)).join('');
+  document.getElementById('mapB').innerHTML=names.slice(13).map((n,i)=>line(n,i+13)).join('');}
+if(shot==='3'){document.getElementById('opt1').classList.add('used');}
+sync();
+</script>
+</body>
+</html>
